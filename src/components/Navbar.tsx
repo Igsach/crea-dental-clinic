@@ -41,8 +41,8 @@ export function Navbar() {
   return (
     <header className="sticky top-0 z-40 w-full">
       {/* Top concise concierge strip */}
-      <div className="hidden bg-[#075E5A] text-white/90 md:block">
-        <div className="mx-auto flex max-w-7xl items-center justify-between px-6 py-2 text-xs">
+      <div className="bg-[#075E5A] text-white/90">
+        <div className="mx-auto hidden max-w-7xl items-center justify-between px-6 py-2 text-xs md:flex">
           <div className="flex items-center gap-6">
             <span>{CLINIC_INFO.addressLine1}, {CLINIC_INFO.addressLine2}</span>
             <span className="text-white/40">|</span>
@@ -65,6 +65,29 @@ export function Navbar() {
               <MessageCircle className="h-3.5 w-3.5" />
               WhatsApp Concierge
             </a>
+          </div>
+        </div>
+        {/* Mobile single-line marquee */}
+        <div className="crea-marquee overflow-hidden whitespace-nowrap py-1.5 text-xs md:hidden" aria-label="Clinic hours and concierge contact">
+          <div className="crea-marquee-track">
+            {[0, 1].map((dup) => (
+              <span key={dup} aria-hidden={dup === 1} className="inline-flex items-center gap-5 pr-7">
+                <span>{CLINIC_INFO.addressLine1}, {CLINIC_INFO.addressLine2}</span>
+                <span className="h-1 w-1 rounded-full bg-[#EAF7F3]/70" aria-hidden="true" />
+                <span>Mon–Fri 08:30–19:00 · Sat 09:00–16:00</span>
+                <span className="h-1 w-1 rounded-full bg-[#EAF7F3]/70" aria-hidden="true" />
+                <a href={CLINIC_INFO.phoneHref} tabIndex={dup === 1 ? -1 : undefined} className="inline-flex items-center gap-1.5 font-medium text-white">
+                  <Phone className="h-3 w-3" aria-hidden="true" />
+                  {CLINIC_INFO.phoneDisplay}
+                </a>
+                <span className="h-1 w-1 rounded-full bg-[#EAF7F3]/70" aria-hidden="true" />
+                <a href={CLINIC_INFO.whatsappHref} target="_blank" rel="noopener noreferrer" tabIndex={dup === 1 ? -1 : undefined} className="inline-flex items-center gap-1.5 font-medium text-[#EAF7F3]">
+                  <MessageCircle className="h-3 w-3" aria-hidden="true" />
+                  WhatsApp Concierge
+                </a>
+                <span className="h-1 w-1 rounded-full bg-[#EAF7F3]/70" aria-hidden="true" />
+              </span>
+            ))}
           </div>
         </div>
       </div>

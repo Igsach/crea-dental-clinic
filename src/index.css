@@ -55,3 +55,24 @@ input[type="range"].comparison-slider::-webkit-slider-thumb {
   border-radius: 9999px;
   cursor: ew-resize;
 }
+
+/* Mobile top-bar marquee */
+@keyframes crea-marquee {
+  0% { transform: translateX(0); }
+  100% { transform: translateX(-50%); }
+}
+.crea-marquee-track {
+  display: inline-flex;
+  align-items: center;
+  width: max-content;
+  animation: crea-marquee 24s linear infinite;
+}
+.crea-marquee:hover .crea-marquee-track,
+.crea-marquee:focus-within .crea-marquee-track,
+.crea-marquee:active .crea-marquee-track {
+  animation-play-state: paused;
+}
+@media (prefers-reduced-motion: reduce) {
+  .crea-marquee { overflow-x: auto; }
+  .crea-marquee-track { animation: none; }
+}
